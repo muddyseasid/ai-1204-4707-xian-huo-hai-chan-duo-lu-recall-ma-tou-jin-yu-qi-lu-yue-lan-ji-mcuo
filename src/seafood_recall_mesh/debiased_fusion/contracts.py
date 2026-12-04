@@ -60,6 +60,8 @@ class DebiasedCandidate:
     final_prob: float
     distance_km: float
     available_kg: float
+    risk_level: str = "normal"
+    risk_factor: float = 1.0
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -74,6 +76,8 @@ class DebiasedCandidate:
             "final_prob": round(self.final_prob, 6),
             "distance_km": round(self.distance_km, 2),
             "available_kg": round(self.available_kg, 3),
+            "risk_level": self.risk_level,
+            "risk_factor": round(self.risk_factor, 6),
         }
 
     @classmethod
@@ -90,6 +94,8 @@ class DebiasedCandidate:
             final_prob=float(raw["final_prob"]),
             distance_km=float(raw["distance_km"]),
             available_kg=float(raw["available_kg"]),
+            risk_level=str(raw.get("risk_level", "normal")),
+            risk_factor=float(raw.get("risk_factor", 1.0)),
         )
 
 

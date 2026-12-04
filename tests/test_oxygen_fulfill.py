@@ -192,6 +192,8 @@ class TestOxygenFulfill(unittest.TestCase):
                 "lot_id": "LOT-ND-012",
                 "available_kg": 3.0,
                 "oxygen_mg_l": 5.0,
+                "water_temp_c": 17.0,
+                "reading_ts": "2026-06-15T07:30:00Z",
                 "tank_status": "degraded",
             }
         )
@@ -201,6 +203,8 @@ class TestOxygenFulfill(unittest.TestCase):
         self.assertIn("TANK_DEGRADED", v_after.reason_codes)
         self.assertIn("OXYGEN_LOW", v_after.reason_codes)
         self.assertIn("STOCK_SHORTAGE", v_after.reason_codes)
+        # 审计证据记录了实际采用的探头读数采集时刻
+        self.assertEqual(v_after.reading_evidence.reading_ts, "2026-06-15T07:30:00Z")
 
 
 if __name__ == "__main__":

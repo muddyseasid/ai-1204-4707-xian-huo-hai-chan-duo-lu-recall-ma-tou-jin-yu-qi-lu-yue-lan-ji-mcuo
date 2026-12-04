@@ -38,7 +38,16 @@
     "survival_prior_beta": 1.5,
     "ctr_prior_alpha": 2.0,
     "ctr_prior_beta": 18.0,
-    "tank_stale_max_hours": 18.0
+    "tank_stale_max_hours": 18.0,
+    "reading_stale_max_hours": 18.0,
+    "water_temp_suitable_min_c": 12.0,
+    "water_temp_suitable_max_c": 20.0,
+    "water_temp_hard_limit_c": 24.0,
+    "stale_risk_factor": 0.65,
+    "temp_risk_factor": 0.80,
+    "stale_endurance_factor": 0.70,
+    "temp_endurance_factor": 0.85,
+    "combined_endurance_floor": 0.55
   },
   "ips": {
     "decay_eta": 0.85,

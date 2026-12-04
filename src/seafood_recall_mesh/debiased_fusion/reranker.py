@@ -214,11 +214,13 @@ class IpsDebiasedReranker:
                 decay_eta=self.decay_eta,
                 min_propensity_clip=self.min_propensity_clip,
             )
-            final_score = (
+            base_score = (
                 self.fusion_weight * cal.fused_score
                 + self.ips_weight * ips_ctr
                 + self.survival_weight * fv.pit_features.pit_survival_rate
             )
+            # 池况风险（读数陈旧/适温偏离）只降排位、不取消资格：风险因子 ∈ (0,1]
+            final_score = base_score * max(1e-9, fv.risk_factor)
             drafts.append(
                 {
                     "lot_id": lot_id,
@@ -227,6 +229,8 @@ class IpsDebiasedReranker:
                     "ips_debiased_ctr": ips_ctr,
                     "avg_propensity": avg_prop,
                     "pit_survival_rate": fv.pit_features.pit_survival_rate,
+                    "risk_level": fv.risk_level,
+                    "risk_factor": fv.risk_factor,
                     "final_score": final_score,
                     "distance_km": fv.distance_km,
                     "available_kg": fv.available_kg,
@@ -253,6 +257,8 @@ class IpsDebiasedReranker:
                 final_prob=prob,
                 distance_km=d["distance_km"],
                 available_kg=d["available_kg"],
+                risk_level=d["risk_level"],
+                risk_factor=d["risk_factor"],
             )
             for idx, (d, prob) in enumerate(zip(top_drafts, probs))
         )

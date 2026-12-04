@@ -23,6 +23,7 @@ ROUTE_SPEC = (
     {"method": "POST", "path": "/api/recall", "summary": "执行鲜活海产多路召回与禁渔活鲜履约过滤"},
     {"method": "POST", "path": "/api/moratorium/orders", "summary": "发布或升级禁渔通告并失效陈旧缓存"},
     {"method": "POST", "path": "/api/tanks/stock", "summary": "更新码头活水充氧池库存与溶氧状态"},
+    {"method": "POST", "path": "/api/tanks/readings/backfill", "summary": "补报历史探头读数并定点失效受影响召回缓存"},
 )
 
 
@@ -123,6 +124,20 @@ def dispatch_request(
                     "message": "tank_id and lot_id are required",
                 }
             res = service.fulfill_service.update_tank_stock(payload)
+            return HTTPStatus.OK.value, res
+
+        if verb == "POST" and path == "/api/tanks/readings/backfill":
+            payload = _decode_json_body(body_bytes)
+            if (
+                not payload.get("tank_id")
+                or not payload.get("lot_id")
+                or not payload.get("reading_ts")
+            ):
+                return HTTPStatus.BAD_REQUEST.value, {
+                    "error": "INVALID_TANK_READING",
+                    "message": "tank_id, lot_id and reading_ts are required",
+                }
+            res = service.fulfill_service.backfill_tank_reading(payload)
             return HTTPStatus.OK.value, res
 
         return HTTPStatus.NOT_FOUND.value, {

@@ -66,6 +66,7 @@ class HarborAuditReceipt:
     overlap_conflict_count: int
     released_lot_ids: tuple[str, ...]
     checksum_sha256: str
+    tank_reading_evidence: tuple[dict[str, Any], ...] = field(default_factory=tuple)
     warnings: tuple[str, ...] = field(default_factory=tuple)
 
     def to_dict(self) -> dict[str, Any]:
@@ -83,6 +84,7 @@ class HarborAuditReceipt:
             "reason_code_counts": dict(self.reason_code_counts),
             "overlap_conflict_count": self.overlap_conflict_count,
             "released_lot_ids": list(self.released_lot_ids),
+            "tank_reading_evidence": [dict(e) for e in self.tank_reading_evidence],
             "warnings": list(self.warnings),
             "checksum_sha256": self.checksum_sha256,
         }

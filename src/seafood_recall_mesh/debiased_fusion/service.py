@@ -68,10 +68,12 @@ class DebiasedFusionService:
             relevant_lot_ids=relevant_lot_ids,
         )
         if use_cache:
+            affected_lot_ids = tuple(v.lot_id for v in fulfillment.verdicts)
             self._store.put_recall_cache(
                 query_fingerprint=query.query_fingerprint,
                 as_of_ts=query.as_of_ts,
                 payload=result.to_dict(),
+                affected_lot_ids=affected_lot_ids,
             )
         return result
 

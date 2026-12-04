@@ -129,12 +129,39 @@ class HarborAuditor:
                             winning_order_id=None,
                             detail=(
                                 f"tank={fv.tank_id} status={fv.tank_status} "
-                                f"O2={fv.oxygen_mg_l}mg/L avail={fv.available_kg}kg dist={fv.distance_km:.1f}km"
+                                f"O2={fv.oxygen_mg_l}mg/L avail={fv.available_kg}kg "
+                                f"dist={fv.distance_km:.1f}km reading_ts={fv.reading_evidence.reading_ts} "
+                                f"risk={fv.risk_level}"
                             ),
                         )
                     )
                     for rc in fv.reason_codes:
                         reason_counter[rc] += 1
+
+            # 审计留痕：记录每个货批裁决实际采用的探头读数（严格 PIT），改判后可复核
+            tank_reading_evidence = [
+                {
+                    "lot_id": fv.lot_id,
+                    "tank_id": fv.tank_id,
+                    "reading_ts": fv.reading_evidence.reading_ts,
+                    "reading_epoch": fv.reading_evidence.reading_epoch,
+                    "as_of_ts": fv.reading_evidence.as_of_ts,
+                    "age_seconds": fv.reading_evidence.age_seconds,
+                    "is_stale": fv.reading_evidence.is_stale,
+                    "reading_available": fv.reading_evidence.reading_available,
+                    "oxygen_mg_l": round(fv.reading_evidence.oxygen_mg_l, 3),
+                    "water_temp_c": round(fv.reading_evidence.water_temp_c, 3),
+                    "temp_in_range": fv.reading_evidence.temp_in_range,
+                    "temp_deviation_c": round(fv.reading_evidence.temp_deviation_c, 3),
+                    "tank_status": fv.reading_evidence.tank_status,
+                    "risk_level": fv.risk_level,
+                    "risk_factor": round(fv.risk_factor, 6),
+                    "backfilled": fv.reading_evidence.backfilled,
+                    "reason_codes": list(fv.reason_codes),
+                }
+                for fv in fulfillment.verdicts
+            ]
+            demoted_count = sum(1 for fv in fulfillment.verdicts if fv.risk_level == "demoted")
 
             ranked_n = len(rerank.ranked)
             top_cut = max(0, ful_pass - ranked_n)
@@ -145,7 +172,10 @@ class HarborAuditor:
                     output_count=ranked_n,
                     dropped_count=top_cut,
                     drop_ratio=_safe_drop_ratio(ful_pass, top_cut),
-                    note=f"cache={rerank.cache_status}, status={rerank.status_code}",
+                    note=(
+                        f"cache={rerank.cache_status}, status={rerank.status_code}, "
+                        f"risk_demoted={demoted_count}"
+                    ),
                 )
             )
             overlap_count = len(fence.overlap_conflicts)
@@ -162,6 +192,7 @@ class HarborAuditor:
                 )
             )
             overlap_count = 0
+            tank_reading_evidence = []
 
         released = tuple(c.lot_id for c in rerank.ranked)
         id_seed = (
@@ -184,6 +215,7 @@ class HarborAuditor:
             "reason_code_counts": dict(sorted(reason_counter.items())),
             "overlap_conflict_count": overlap_count,
             "released_lot_ids": list(released),
+            "tank_reading_evidence": tank_reading_evidence,
             "warnings": list(rerank.warnings),
         }
         checksum = compute_receipt_checksum(body)
@@ -202,5 +234,6 @@ class HarborAuditor:
             overlap_conflict_count=overlap_count,
             released_lot_ids=released,
             checksum_sha256=checksum,
+            tank_reading_evidence=tuple(tank_reading_evidence),
             warnings=rerank.warnings,
         )

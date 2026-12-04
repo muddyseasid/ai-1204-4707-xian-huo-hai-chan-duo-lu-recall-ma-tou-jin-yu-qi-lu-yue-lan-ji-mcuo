@@ -182,8 +182,19 @@ def build_parser() -> argparse.ArgumentParser:
     p_stock.add_argument("--lot-id", required=True, help="关联货批编号")
     p_stock.add_argument("--available-kg", type=float, required=True, help="当前可用活鲜公斤数")
     p_stock.add_argument("--oxygen-mg-l", type=float, required=True, help="实时溶氧量 mg/L")
+    p_stock.add_argument("--water-temp-c", type=float, default=16.0, help="探头水温（摄氏度）")
+    p_stock.add_argument("--reading-ts", default=None, help="探头采集时刻 ISO-8601（默认取更新时刻）")
     p_stock.add_argument("--status", default="active", choices=["active", "degraded", "expired", "offline"])
     p_stock.add_argument("--note", default="", help="变更备注")
+
+    p_backfill = sub.add_parser("backfill-reading", help="补报一笔历史探头读数并定点失效受影响缓存")
+    p_backfill.add_argument("--tank-id", required=True, help="活水池编号")
+    p_backfill.add_argument("--lot-id", required=True, help="关联货批编号")
+    p_backfill.add_argument("--reading-ts", required=True, help="探头实际采集时刻 ISO-8601")
+    p_backfill.add_argument("--oxygen-mg-l", type=float, required=True, help="采集时溶氧量 mg/L")
+    p_backfill.add_argument("--water-temp-c", type=float, default=16.0, help="采集时水温（摄氏度）")
+    p_backfill.add_argument("--status", default="active", choices=["active", "degraded", "expired", "offline"])
+    p_backfill.add_argument("--note", default="late backfilled probe reading", help="补报备注")
 
     p_audit = sub.add_parser("audit", help="查询并校验已持久化的履约审计单")
     p_audit.add_argument("--receipt-id", default=None, help="指定审计单编号")
@@ -257,7 +268,22 @@ def main(argv: Sequence[str] | None = None) -> int:
                     "lot_id": args.lot_id,
                     "available_kg": args.available_kg,
                     "oxygen_mg_l": args.oxygen_mg_l,
+                    "water_temp_c": args.water_temp_c,
+                    "reading_ts": args.reading_ts,
                     "tank_status": args.status,
+                    "note": args.note,
+                }
+            )
+        elif args.command == "backfill-reading":
+            output = service.fulfill_service.backfill_tank_reading(
+                {
+                    "tank_id": args.tank_id,
+                    "lot_id": args.lot_id,
+                    "reading_ts": args.reading_ts,
+                    "oxygen_mg_l": args.oxygen_mg_l,
+                    "water_temp_c": args.water_temp_c,
+                    "tank_status": args.status,
+                    "backfilled": True,
                     "note": args.note,
                 }
             )
