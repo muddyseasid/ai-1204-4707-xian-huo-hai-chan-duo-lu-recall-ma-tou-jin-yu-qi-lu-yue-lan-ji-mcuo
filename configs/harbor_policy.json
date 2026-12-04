@@ -1,0 +1,88 @@
+{
+  "engine_name": "seafood_recall_mesh",
+  "schema_version": "2026.1",
+  "default_as_of_iso": "2026-06-15T08:00:00Z",
+  "default_buyer_geo": {
+    "lat": 30.2741,
+    "lon": 120.1551,
+    "city": "杭州"
+  },
+  "default_max_delivery_km": 650.0,
+  "bm25f": {
+    "k1": 1.35,
+    "field_weights": {
+      "species_canonical": 3.0,
+      "aliases_text": 1.9,
+      "sea_zone": 2.3,
+      "grade_tags": 1.4,
+      "harbor_name": 1.2
+    },
+    "field_b": {
+      "species_canonical": 0.45,
+      "aliases_text": 0.65,
+      "sea_zone": 0.35,
+      "grade_tags": 0.55,
+      "harbor_name": 0.50
+    }
+  },
+  "calibration": {
+    "rrf_k": 45.0,
+    "lexical_weight": 0.55,
+    "vector_weight": 0.45,
+    "quantile_blend": 0.35,
+    "softmax_temperature": 0.65
+  },
+  "fulfillment": {
+    "pit_lookback_days": 90,
+    "survival_prior_alpha": 8.5,
+    "survival_prior_beta": 1.5,
+    "ctr_prior_alpha": 2.0,
+    "ctr_prior_beta": 18.0,
+    "tank_stale_max_hours": 18.0
+  },
+  "ips": {
+    "decay_eta": 0.85,
+    "min_propensity_clip": 0.12,
+    "fusion_weight": 0.50,
+    "ips_weight": 0.30,
+    "survival_weight": 0.20,
+    "rerank_temperature": 0.55
+  },
+  "species_aliases": {
+    "大黄花": "大黄鱼",
+    "黄瓜鱼": "大黄鱼",
+    "岱衢族黄鱼": "大黄鱼",
+    "梭子蟹": "三疣梭子蟹",
+    "红膏蟹": "三疣梭子蟹",
+    "白蟹": "三疣梭子蟹",
+    "花龙": "锦绣龙虾",
+    "彩龙": "锦绣龙虾",
+    "东星": "豹纹鳃棘鲈",
+    "东星斑": "豹纹鳃棘鲈",
+    "红东星": "豹纹鳃棘鲈",
+    "青斑": "斜带石斑鱼",
+    "海捕对虾": "中国明对虾",
+    "东方对虾": "中国明对虾",
+    "鲍鱼仔": "皱纹盘鲍",
+    "九孔鲍": "皱纹盘鲍",
+    "皮皮虾": "口虾蛄",
+    "濑尿虾": "口虾蛄",
+    "带鱼": "东海带鱼",
+    "油带": "东海带鱼",
+    "波龙": "美洲螯龙虾",
+    "海胆": "马粪海胆"
+  },
+  "sea_zone_aliases": {
+    "舟山": "东海",
+    "象山": "东海",
+    "东海近海": "东海",
+    "渤海": "黄渤海",
+    "黄海": "黄渤海",
+    "青岛外海": "黄渤海",
+    "大连近海": "黄渤海",
+    "北部湾": "南海",
+    "粤西": "南海",
+    "湛江外海": "南海",
+    "闽东": "闽东近海"
+  }
+}

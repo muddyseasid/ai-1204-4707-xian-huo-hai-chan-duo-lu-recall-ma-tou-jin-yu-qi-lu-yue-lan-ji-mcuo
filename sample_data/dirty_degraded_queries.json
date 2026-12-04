@@ -1,0 +1,64 @@
+{
+  "scenarios": [
+    {
+      "scenario_id": "dirty_all_moratorium_blocked",
+      "description": "伏季休渔期内检索东海野捕大黄鱼与梭子蟹（全部触发禁渔拦截，零可售放行）",
+      "raw_query": "舟山 野生大黄花 700g 只要海捕",
+      "as_of": "2026-06-15T08:00:00Z",
+      "buyer_lat": 30.2741,
+      "buyer_lon": 120.1551,
+      "max_delivery_km": 600.0,
+      "min_order_kg": 10.0,
+      "wild_only": true,
+      "relevant_lot_ids": []
+    },
+    {
+      "scenario_id": "boundary_opening_second",
+      "description": "东海开渔首秒精确放行校验（[start, end) 半开区间右端点 2026-09-16T12:00:00Z）",
+      "raw_query": "东海 大黄花 600-800g 活鲜",
+      "as_of": "2026-09-16T12:00:00Z",
+      "buyer_lat": 30.2741,
+      "buyer_lon": 120.1551,
+      "max_delivery_km": 650.0,
+      "min_order_kg": 10.0,
+      "wild_only": false,
+      "relevant_lot_ids": ["LOT-ZS-001", "LOT-ND-002", "LOT-ND-012"]
+    },
+    {
+      "scenario_id": "dirty_missing_ts_and_low_oxygen",
+      "description": "缺失请求时间戳且命中低溶氧活水池（海捕对虾溶氧 4.9mg/L < 6.8mg/L）与过期池（皮皮虾）",
+      "raw_query": "青岛 海捕对虾 皮皮虾 活鲜",
+      "as_of": "",
+      "buyer_lat": 36.0671,
+      "buyer_lon": 120.3826,
+      "max_delivery_km": 500.0,
+      "min_order_kg": 8.0,
+      "wild_only": false,
+      "relevant_lot_ids": ["LOT-QD-009", "LOT-XS-011"]
+    },
+    {
+      "scenario_id": "pit_future_leakage_guard",
+      "description": "请求时点 2026-06-15 存在 2026-07 未来异常坏账成活率日志，必须严格隔离",
+      "raw_query": "大黄花 500-900g 活鲜",
+      "as_of": "2026-06-15T08:00:00Z",
+      "buyer_lat": 30.2741,
+      "buyer_lon": 120.1551,
+      "max_delivery_km": 750.0,
+      "min_order_kg": 10.0,
+      "wild_only": false,
+      "relevant_lot_ids": ["LOT-ND-012", "LOT-ND-002"]
+    },
+    {
+      "scenario_id": "zero_match_nonexistent_species",
+      "description": "完全无匹配品种查询，验证零候选安全状态码与评估指标防除零",
+      "raw_query": "北极冰川帝王鲑 9999g",
+      "as_of": "2026-06-15T08:00:00Z",
+      "buyer_lat": 30.2741,
+      "buyer_lon": 120.1551,
+      "max_delivery_km": 300.0,
+      "min_order_kg": 5.0,
+      "wild_only": false,
+      "relevant_lot_ids": []
+    }
+  ]
+}

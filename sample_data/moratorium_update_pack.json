@@ -1,0 +1,48 @@
+{
+  "pack_id": "moratorium-2026-06-emergency-update",
+  "orders": [
+    {
+      "order_id": "MOR-ECS-REDTIDE-2026-02",
+      "version": 2,
+      "title": "东海局部赤潮应急封港禁售令（含养殖网箱）",
+      "sea_zone": "东海",
+      "species_scope": ["大黄鱼"],
+      "origin_scope": ["*"],
+      "gear_scope": ["*"],
+      "min_weight_g": null,
+      "action": "BLOCK",
+      "reason_code": "RED_TIDE_CLOSURE",
+      "priority": 150,
+      "start_at": "2026-06-10T00:00:00Z",
+      "end_at": "2026-06-25T00:00:00Z",
+      "issuer": "国家海洋预报应急指挥部"
+    },
+    {
+      "order_id": "MOR-SCS-OVERLAP-2026-02",
+      "version": 2,
+      "title": "南海花龙专项延后开渔通告（与常规休渔窗重叠）",
+      "sea_zone": "南海",
+      "species_scope": ["锦绣龙虾"],
+      "origin_scope": ["wild"],
+      "gear_scope": ["*"],
+      "min_weight_g": null,
+      "action": "BLOCK",
+      "reason_code": "SPECIES_EXTENDED_BAN",
+      "priority": 130,
+      "start_at": "2026-08-01T00:00:00Z",
+      "end_at": "2026-09-01T00:00:00Z",
+      "issuer": "南海渔业资源保护委"
+    }
+  ],
+  "stock_updates": [
+    {
+      "tank_id": "TANK-ND-M5",
+      "lot_id": "LOT-ND-012",
+      "available_kg": 4.0,
+      "oxygen_mg_l": 5.1,
+      "tank_status": "degraded",
+      "updated_at": "2026-06-15T07:55:00Z",
+      "note": "增氧泵故障导致溶氧骤降且库存不足"
+    }
+  ]
+}
